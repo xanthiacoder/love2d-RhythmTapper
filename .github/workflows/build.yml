@@ -38,7 +38,7 @@ jobs:
       target_windows_zip: ${{ env.TARGET_WINDOWS_ZIP }}
       target_windows_sfx: ${{ env.TARGET_WINDOWS_SFX }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           submodules: recursive
@@ -187,7 +187,7 @@ jobs:
       BUILD_NUM: ${{ needs.configure.outputs.build_num }}
       PRODUCT_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || needs.configure.outputs.previous_tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 1
           submodules: recursive
@@ -242,7 +242,7 @@ jobs:
       BUILD_NUM: ${{ needs.configure.outputs.build_num }}
       PRODUCT_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || needs.configure.outputs.previous_tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 1
           submodules: recursive
@@ -326,7 +326,7 @@ jobs:
       BUILD_NUM: ${{ needs.configure.outputs.build_num }}
       PRODUCT_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || needs.configure.outputs.previous_tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 1
           submodules: recursive
@@ -433,7 +433,7 @@ jobs:
       BUILD_NUM: ${{ needs.configure.outputs.build_num }}
       PRODUCT_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || needs.configure.outputs.previous_tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           submodules: recursive
@@ -502,7 +502,7 @@ jobs:
       BUILD_NUM: ${{ needs.configure.outputs.build_num }}
       PRODUCT_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || needs.configure.outputs.previous_tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 1
           submodules: recursive
@@ -623,7 +623,7 @@ jobs:
       BUILD_NUM: ${{ needs.configure.outputs.build_num }}
       PRODUCT_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || needs.configure.outputs.previous_tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 1
           submodules: recursive
@@ -705,7 +705,7 @@ jobs:
       BUILD_NUM: ${{ needs.configure.outputs.build_num }}
       PRODUCT_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || needs.configure.outputs.previous_tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 1
           submodules: recursive
@@ -755,7 +755,7 @@ jobs:
     env:
       PRODUCT_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || needs.configure.outputs.previous_tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 1
           submodules: recursive
