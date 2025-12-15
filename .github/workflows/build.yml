@@ -204,7 +204,7 @@ jobs:
           product_name: ${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}
       - name: Upload .love artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.love
           path: ${{ env.OUTPUT_FOLDER }}/${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.love
@@ -272,13 +272,13 @@ jobs:
           tar -czf ${{ env.OUTPUT_FOLDER }}/${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.tar.gz -C ./tools/squashfs-root .
       - name: Upload AppImage artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' && env.TARGET_LINUX_APPIMAGE == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.AppImage
           path: ${{ env.OUTPUT_FOLDER }}/${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.AppImage
       - name: Upload Tarball artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' && env.TARGET_LINUX_TARBALL == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.tar.gz
           path: ${{ env.OUTPUT_FOLDER }}/${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.tar.gz
@@ -357,7 +357,7 @@ jobs:
           target_windows_sfx: ${{ needs.configure.outputs.target_windows_sfx }}
       - name: Upload Windows 32-bit artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' && needs.configure.outputs.target_windows_zip == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           if-no-files-found: warn
           include-hidden-files: false
@@ -366,7 +366,7 @@ jobs:
           path: ./tools/build/win32/*
       - name: Upload Windows 64-bit artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' && needs.configure.outputs.target_windows_zip == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           if-no-files-found: warn
           include-hidden-files: false
@@ -375,7 +375,7 @@ jobs:
           path: ./tools/build/win64/*
       - name: Upload Windows SFX artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' && needs.configure.outputs.target_windows_sfx == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.exe
           path: ${{ env.OUTPUT_FOLDER }}/${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.exe
@@ -466,7 +466,7 @@ jobs:
             "${OUTPUT_FOLDER}/${PRODUCT_NAME}-${BUILD_NUM}_html"/*
       - name: Upload Web artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}_html
           path: ${{ env.OUTPUT_FOLDER }}/${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}_html
@@ -567,13 +567,13 @@ jobs:
         run: tree ${{ env.OUTPUT_FOLDER }}
       - name: Upload Android debug .apk artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}-debug-signed.apk
           path: ${{ steps.sign-apk-debug.outputs.signedReleaseFile }}
       - name: Upload Android release .apk artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}-release-signed.apk
           path: ${{ steps.sign-apk-release.outputs.signedReleaseFile }}
@@ -651,13 +651,13 @@ jobs:
           output_folder: ${{ env.OUTPUT_FOLDER }}
       - name: Upload macOS .app artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.app
           path: ${{ env.OUTPUT_FOLDER }}/${{ env.PRODUCT_NAME  }}-${{ env.BUILD_NUM }}.app.zip
       - name: Upload macOS .dmg artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' && runner.os == 'macOS' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.dmg
           path: ${{ env.OUTPUT_FOLDER }}/${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.dmg
@@ -734,7 +734,7 @@ jobs:
           output_folder: ${{ env.OUTPUT_FOLDER }}
       - name: Upload iOS artifact
         if: ${{ needs.configure.outputs.build_type == 'dev' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.PRODUCT_NAME }}-${{ env.BUILD_NUM }}.ipa
           path: ${{ env.OUTPUT_FOLDER }}/${{ env.PRODUCT_NAME }}.ipa
